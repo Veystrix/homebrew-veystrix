@@ -1,24 +1,24 @@
 class Veystrix < Formula
   desc "Commercial local LLM inference engine & terminal coding agent for Apple Silicon"
   homepage "https://github.com/Veystrix/veystrix-engine"
-  url "https://github.com/Veystrix/veystrix-engine/releases/download/v0.1.3/veystrix-engine-0.1.3-arm64.tar.gz",
+  url "https://github.com/Veystrix/veystrix-engine/releases/download/v0.1.4/veystrix-engine-0.1.4-arm64.tar.gz",
       using: :nounzip
-  sha256 "dbdefdbd0b4751c1a7fb51834e309f20008db0524fafccc31e60f8d58d5b63e2"
-  version "0.1.3"
+  sha256 "239c7068222d4e2a38051927849842128ea4562a14a598a66de574311dae0d0a"
+  version "0.1.4"
   license :cannot_represent
 
   depends_on arch: :arm64
   depends_on :macos
 
   def install
-    libexec.install "veystrix-engine-0.1.3-arm64.tar.gz" => "veystrix-engine.tar.gz"
+    libexec.install "veystrix-engine-0.1.4-arm64.tar.gz" => "veystrix-engine.tar.gz"
     (bin/"veystrix").write <<~SH
       #!/bin/sh
       # Unpacks the sealed engine on first run of each version, then runs it.
       set -e
       ENGINE="$HOME/.veystrix/engine"
-      if [ "$(cat "$ENGINE/.installed-version" 2>/dev/null)" != "0.1.3" ]; then
-        echo "veystrix: setting up version 0.1.3 (first run only) ..." >&2
+      if [ "$(cat "$ENGINE/.installed-version" 2>/dev/null)" != "0.1.4" ]; then
+        echo "veystrix: setting up version 0.1.4 (first run only) ..." >&2
         mkdir -p "$HOME/.veystrix"
         STAGE="$(mktemp -d "$HOME/.veystrix/engine.new-XXXXXX")"
         tar -xzf "#{libexec}/veystrix-engine.tar.gz" -C "$STAGE"
@@ -26,7 +26,7 @@ class Veystrix < Formula
         [ -d "$ENGINE" ] && mv "$ENGINE" "$HOME/.veystrix/engine.previous"
         mv "$STAGE/engine" "$ENGINE" && rmdir "$STAGE"
         rm -rf "$HOME/.veystrix/engine.previous"
-        echo "0.1.3" > "$ENGINE/.installed-version"
+        echo "0.1.4" > "$ENGINE/.installed-version"
       fi
       VEYSTRIX_INSTALLER=brew exec "$ENGINE/bin/veystrix" "$@"
     SH
